@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FPV Частотная сетка — DVR KEY</title>
+    <title>FPV Частотная сетка</title>
     <style>
         * {
             margin: 0;
@@ -65,21 +65,6 @@
             font-weight: 600;
         }
 
-        .header .selected-count {
-            color: rgba(255, 255, 255, 0.35);
-            font-size: 12px;
-            font-weight: 500;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 3px 14px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .header .selected-count span {
-            color: #fbbf24;
-            font-weight: 700;
-        }
-
         .controls {
             display: flex;
             gap: 8px;
@@ -137,19 +122,17 @@
             color: rgba(255, 255, 255, 0.6);
         }
 
-        /* ===== УПРАВЛЕНИЕ БЭНДАМИ ===== */
-        .band-controls {
+        /* ===== КНОПКИ ДИАПАЗОНОВ ===== */
+        .range-selectors {
             display: flex;
-            gap: 4px;
+            gap: 6px;
             flex-wrap: wrap;
             padding: 4px 0 8px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.03);
             margin-bottom: 10px;
-            position: relative;
-            z-index: 2;
         }
 
-        .band-toggle {
+        .range-toggle {
             display: inline-flex;
             align-items: center;
             gap: 4px;
@@ -157,88 +140,102 @@
             border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 14px;
             padding: 2px 10px 2px 8px;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             font-family: monospace;
             color: rgba(255, 255, 255, 0.4);
             cursor: pointer;
             transition: 0.2s;
+            user-select: none;
         }
 
-        .band-toggle:hover {
+        .range-toggle:hover {
             background: rgba(255, 255, 255, 0.08);
         }
 
-        .band-toggle.active {
+        .range-toggle.active {
             border-color: #34d399;
             color: #34d399;
             background: rgba(52, 211, 153, 0.06);
         }
 
-        .band-toggle.hidden {
-            border-color: #f87171;
-            color: #f87171;
-            background: rgba(248, 113, 113, 0.06);
-            opacity: 0.5;
-        }
-
-        .band-toggle .toggle-dot {
+        .range-toggle .dot-range {
             width: 6px;
             height: 6px;
             border-radius: 50%;
             display: inline-block;
         }
 
-        .band-toggle.active .toggle-dot {
-            background: #34d399;
-        }
-
-        .band-toggle.hidden .toggle-dot {
-            background: #f87171;
-        }
-
-        .band-toggle .count-badge {
+        .range-toggle .count-badge {
             font-size: 8px;
             font-weight: 400;
             color: rgba(255, 255, 255, 0.15);
             margin-left: 2px;
         }
 
-        /* ===== ЛЕГЕНДА ===== */
-        .legend {
-            display: flex;
-            gap: 12px;
-            padding: 4px 0 10px 0;
-            flex-wrap: wrap;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-            margin-bottom: 10px;
+        .range-58 .dot-range { background: #fbbf24; }
+        .range-58.active { border-color: #fbbf24; color: #fbbf24; background: rgba(251, 191, 36, 0.06); }
+
+        .range-45 .dot-range { background: #fb923c; }
+        .range-45.active { border-color: #fb923c; color: #fb923c; background: rgba(251, 146, 60, 0.06); }
+
+        .range-33 .dot-range { background: #34d399; }
+        .range-33.active { border-color: #34d399; color: #34d399; background: rgba(52, 211, 153, 0.06); }
+
+        .range-15 .dot-range { background: #f472b6; }
+        .range-15.active { border-color: #f472b6; color: #f472b6; background: rgba(244, 114, 182, 0.06); }
+
+        .range-12 .dot-range { background: #60a5fa; }
+        .range-12.active { border-color: #60a5fa; color: #60a5fa; background: rgba(96, 165, 250, 0.06); }
+
+        /* ===== БЛОКИ ДИАПАЗОНОВ ===== */
+        .range-block {
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 10px 12px 12px;
+            background: rgba(255, 255, 255, 0.02);
         }
 
-        .legend-item {
+        .range-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .range-block .range-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .range-block .range-header .range-label {
             display: flex;
             align-items: center;
-            gap: 4px;
-            font-size: 10px;
-            color: rgba(255, 255, 255, 0.3);
+            gap: 6px;
         }
 
-        .legend-item .dot {
+        .range-block .range-header .range-label .dot-big {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            flex-shrink: 0;
+            display: inline-block;
         }
 
-        .dot.good { background: #34d399; }
-        .dot.mid { background: #fb923c; }
-        .dot.bad { background: #f87171; }
-        .dot.selected { background: #fbbf24; }
+        .range-block .range-header .range-info {
+            font-size: 9px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.15);
+        }
 
-        /* ===== СЕТКА ===== */
-        .grid {
+        .range-block .range-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-            gap: 5px;
+            grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+            gap: 4px;
         }
 
         .freq-card {
@@ -250,7 +247,6 @@
             cursor: pointer;
             text-align: center;
             position: relative;
-            z-index: 2;
         }
 
         .freq-card:hover {
@@ -291,7 +287,7 @@
         }
 
         .freq-card .freq {
-            font-size: 10px;
+            font-size: 9px;
             font-weight: 600;
             color: rgba(255, 255, 255, 0.45);
             font-family: monospace;
@@ -304,7 +300,7 @@
         }
 
         .freq-card .channel {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             color: white;
             font-family: monospace;
@@ -343,7 +339,7 @@
             font-family: monospace;
         }
 
-        /* ===== ПОДСКАЗКА-ТУР ===== */
+        /* ===== ТУР ===== */
         .tour-overlay {
             position: fixed;
             top: 0;
@@ -462,23 +458,20 @@
             background: rgba(251, 191, 36, 0.2);
         }
 
-        /* ===== АДАПТИВ ===== */
         @media (max-width: 768px) {
             .app { padding: 14px 16px; }
-            .grid { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 4px; }
             .freq-card .channel { font-size: 14px; }
             .freq-card .freq { font-size: 9px; }
             .header h1 { font-size: 16px; }
-            .band-toggle { font-size: 10px; padding: 1px 8px 1px 6px; }
-            .band-controls { gap: 3px; }
+            .range-toggle { font-size: 9px; padding: 1px 8px 1px 6px; }
             .tour-box { padding: 18px 20px 16px; max-width: 360px; }
             .tour-box h2 { font-size: 16px; }
             .tour-box p { font-size: 12px; }
+            .range-block .range-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
         }
 
         @media (max-width: 480px) {
             .app { padding: 10px 12px; }
-            .grid { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 3px; }
             .freq-card { padding: 4px 3px 3px; border-radius: 6px; }
             .freq-card .channel { font-size: 12px; }
             .freq-card .freq { font-size: 8px; }
@@ -487,18 +480,17 @@
             .header h1 { font-size: 14px; }
             .controls select { font-size: 10px; padding: 2px 8px; }
             .clear-btn { font-size: 10px; padding: 2px 10px; }
-            .selected-count { font-size: 10px; padding: 2px 10px; }
-            .legend { gap: 6px; padding: 3px 0 6px 0; }
-            .legend-item { font-size: 8px; }
-            .legend-item .dot { width: 6px; height: 6px; }
             .freq-card .order-badge { width: 14px; height: 14px; font-size: 7px; top: -4px; right: -4px; }
-            .band-toggle { font-size: 9px; padding: 1px 6px 1px 4px; }
-            .band-toggle .toggle-dot { width: 5px; height: 5px; }
-            .band-controls { gap: 2px; padding: 2px 0 4px 0; }
+            .range-toggle { font-size: 8px; padding: 1px 6px 1px 4px; }
+            .range-toggle .dot-range { width: 5px; height: 5px; }
+            .range-selectors { gap: 3px; padding: 2px 0 4px 0; }
             .tour-box { padding: 14px 16px 14px; max-width: 300px; }
             .tour-box h2 { font-size: 15px; }
             .tour-box p { font-size: 11px; }
             .tour-box .tour-btn { font-size: 13px; padding: 5px 20px; }
+            .range-block { padding: 6px 8px 8px; }
+            .range-block .range-grid { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 3px; }
+            .range-block .range-header { font-size: 10px; }
         }
     </style>
 </head>
@@ -518,17 +510,13 @@
         </svg>
     </div>
 
-    <!-- Рамка подсветки -->
     <div class="tour-highlight-ring" id="tourHighlightRing"></div>
 
-    <!-- Окно подсказки -->
     <div class="tour-box" id="tourBox">
         <div class="icon">🎯</div>
-        <h2>Управление бэндами</h2>
-        <p>Кнопки <strong>A–Z</strong> скрывают или показывают целые группы каналов.</p>
-        <p style="font-size:12px; color:rgba(255,255,255,0.25);">
-            🟢 Активен · 🔴 Скрыт
-        </p>
+        <h2>Мультидиапазон</h2>
+        <p>Включайте <strong>несколько диапазонов</strong> — они показываются отдельными блоками.</p>
+        <p style="font-size:12px; color:rgba(255,255,255,0.25);">Выбор каналов работает во всех включённых сетках.</p>
         <div class="tour-step">Шаг 1 из 2</div>
         <button class="tour-btn" id="tourNextBtn">Понятно, да?</button>
     </div>
@@ -537,8 +525,8 @@
     <div class="header">
         <h1>
             📻 FPV
-            <small>DVR KEY</small>
-            <span class="badge">13 бэндов</span>
+            <small>мультидиапазон</small>
+            <span class="badge" id="rangeBadge">🌐 Все диапазоны</span>
         </h1>
         <div class="controls">
             <label for="gapSelect">Мин. разнос:</label>
@@ -552,108 +540,172 @@
                 <option value="100">100 МГц</option>
             </select>
             <button class="clear-btn" id="clearBtn">✕ Очистить</button>
-            <span class="selected-count">Выбрано: <span id="selectedCount">0</span>/16</span>
         </div>
     </div>
 
-    <!-- Legend -->
-    <div class="legend">
-        <span class="legend-item"><span class="dot good"></span> Отлично</span>
-        <span class="legend-item"><span class="dot mid"></span> Так себе</span>
-        <span class="legend-item"><span class="dot bad"></span> Конфликт</span>
-        <span class="legend-item"><span class="dot selected"></span> Выбран</span>
-    </div>
+    <!-- Range Selectors -->
+    <div class="range-selectors" id="rangeSelectors"></div>
 
-    <!-- Band Controls -->
-    <div class="band-controls" id="bandControls"></div>
-
-    <!-- Grid -->
-    <div class="grid" id="gridContainer"></div>
+    <!-- Grid Container -->
+    <div id="gridContainer"></div>
 </div>
 
 <script>
     (function() {
         // ============================================================
-        //  FPV ЧАСТОТНАЯ СЕТКА — DVR KEY (13 бэндов)
-        //  ПОРЯДОК: A, B, E, F, R, L, H, J, X, U, I, K, Z
+        //  ДИАПАЗОНЫ — порядок ОТ 5.8 ДО 1.2
         // ============================================================
-        const FPV_BANDS = {
-            'A': [5865, 5845, 5825, 5805, 5785, 5765, 5745, 5725],
-            'B': [5733, 5752, 5771, 5790, 5809, 5828, 5847, 5866],
-            'E': [5705, 5685, 5665, 5645, 5885, 5905, 5925, 5945],
-            'F': [5740, 5760, 5780, 5800, 5820, 5840, 5860, 5880],
-            'R': [5658, 5695, 5732, 5769, 5806, 5843, 5880, 5917],
-            'L': [5362, 5399, 5436, 5473, 5510, 5547, 5584, 5621],
-            'H': [5653, 5693, 5733, 5773, 5813, 5853, 5893, 5933],
-            'J': [4867, 4884, 4921, 4958, 4995, 5032, 5069, 5099],
-            'X': [4990, 5020, 5050, 5080, 5110, 5140, 5170, 5200],
-            'U': [5325, 5348, 5366, 5384, 5402, 5420, 5438, 5456],
-            'I': [5333, 5373, 5413, 5453, 5493, 5533, 5573, 5613],
-            'K': [5960, 5980, 6000, 6020, 6040, 6060, 6080, 6100],
-            'Z': [6002, 6028, 6054, 6080, 6106, 6132, 6158, 6184]
+
+        const RANGE_KEYS = ['58', '45', '33', '15', '12'];
+
+        const RANGES = {
+            '58': {
+                label: '5.8 ГГц',
+                color: 'range-58',
+                emoji: '🟡',
+                bands: {
+                    'A': [5865, 5845, 5825, 5805, 5785, 5765, 5745, 5725],
+                    'B': [5733, 5752, 5771, 5790, 5809, 5828, 5847, 5866],
+                    'E': [5705, 5685, 5665, 5645, 5885, 5905, 5925, 5945],
+                    'F': [5740, 5760, 5780, 5800, 5820, 5840, 5860, 5880],
+                    'H': [5653, 5693, 5733, 5773, 5813, 5853, 5893, 5933],
+                    'I': [5333, 5373, 5413, 5453, 5493, 5533, 5573, 5613],
+                    'J': [4867, 4884, 4921, 4958, 4995, 5032, 5069, 5099],
+                    'K': [5960, 5980, 6000, 6020, 6040, 6060, 6080, 6100],
+                    'L': [5362, 5399, 5436, 5473, 5510, 5547, 5584, 5621],
+                    'R': [5658, 5695, 5732, 5769, 5806, 5843, 5880, 5917],
+                    'U': [5325, 5348, 5366, 5384, 5402, 5420, 5438, 5456],
+                    'X': [4990, 5020, 5050, 5080, 5110, 5140, 5170, 5200],
+                    'Z': [6002, 6028, 6054, 6080, 6106, 6132, 6158, 6184]
+                }
+            },
+            '45': {
+                label: '4.5 ГГц',
+                color: 'range-45',
+                emoji: '🟠',
+                bands: {
+                    'A': [4500, 4525, 4550, 4575, 4600, 4625, 4650, 4675],
+                    'B': [4510, 4535, 4560, 4585, 4610, 4635, 4660, 4685]
+                }
+            },
+            '33': {
+                label: '3.3 ГГц',
+                color: 'range-33',
+                emoji: '🟢',
+                bands: {
+                    'C': [3310, 3320, 3330, 3345, 3350, 3370, 3380, 3395, 3405, 3420, 3430, 3445, 3455, 3470, 3480, 3495]
+                }
+            },
+            '15': {
+                label: '1.5 ГГц',
+                color: 'range-15',
+                emoji: '🔴',
+                bands: {
+                    'A': [1450, 1475, 1500, 1525, 1550, 1575, 1600, 1625, 1650, 1675, 1700, 1725, 1750, 1775, 1800, 1825],
+                    'B': [1430, 1455, 1480, 1505, 1530, 1550, 1580, 1605, 1630, 1655, 1680, 1705, 1730, 1755, 1780, 1805]
+                }
+            },
+            '12': {
+                label: '1.2 ГГц',
+                color: 'range-12',
+                emoji: '🔵',
+                bands: {
+                    'D': [910, 980, 1010, 1040, 1080, 1120, 1160, 1200, 1240, 1280, 1320, 1360]
+                }
+            }
         };
 
-        // ============================================================
-        //  МАКСИМУМ — 16 КАНАЛОВ
-        // ============================================================
-        const MAX_SELECTED = 16;
+        const MAX_PER_RANGE = 16;
 
         // ============================================================
-        //  СОСТОЯНИЕ БЭНДОВ — фильтрация по умолчанию: Z и I скрыты
-        //  Остальные (включая X и H) — видны
+        //  СОСТОЯНИЕ
         // ============================================================
-        let bandStates = {
-            'A': true,
-            'B': true,
-            'E': true,
-            'F': true,
-            'R': true,
-            'L': true,
-            'H': true,
-            'J': true,
-            'X': true,
-            'U': true,
-            'I': false,
-            'K': true,
-            'Z': false
-        };
+        let activeRanges = ['58'];
+        let selectedIds = {};
+        let rangeData = {};
 
-        const BAND_ORDER = ['A', 'B', 'E', 'F', 'R', 'L', 'H', 'J', 'X', 'U', 'I', 'K', 'Z'];
+        // DOM
+        const gridContainer = document.getElementById('gridContainer');
+        const gapSelect = document.getElementById('gapSelect');
+        const clearBtn = document.getElementById('clearBtn');
+        const rangeSelectors = document.getElementById('rangeSelectors');
+        const rangeBadge = document.getElementById('rangeBadge');
 
-        function buildStations() {
-            const list = [];
-            for (const [band, freqs] of Object.entries(FPV_BANDS)) {
+        const tourOverlay = document.getElementById('tourOverlay');
+        const holeRect = document.getElementById('holeRect');
+        const tourHighlightRing = document.getElementById('tourHighlightRing');
+        const tourBox = document.getElementById('tourBox');
+        const tourNextBtn = document.getElementById('tourNextBtn');
+        let tourActive = false;
+
+        // ============================================================
+        //  ПОСТРОЕНИЕ ДАННЫХ ДЛЯ ДИАПАЗОНА
+        // ============================================================
+        function buildRangeData(rangeKey) {
+            const range = RANGES[rangeKey];
+            const stations = [];
+
+            for (const [band, freqs] of Object.entries(range.bands)) {
                 freqs.forEach((freq, idx) => {
-                    list.push({
+                    stations.push({
                         id: `${band}${idx + 1}`,
                         band: band,
                         channel: idx + 1,
                         freq: freq / 1000,
                         freqRaw: freq,
+                        rangeKey: rangeKey,
                     });
                 });
             }
-            return list;
+
+            stations.sort((a, b) => a.freqRaw - b.freqRaw);
+            return { stations };
         }
 
-        const ALL_STATIONS = buildStations();
+        function initRangeData() {
+            rangeData = {};
+            selectedIds = {};
+            for (const key of RANGE_KEYS) {
+                rangeData[key] = buildRangeData(key);
+                selectedIds[key] = [];
+            }
+        }
 
-        // DOM
-        const grid = document.getElementById('gridContainer');
-        const gapSelect = document.getElementById('gapSelect');
-        const bandControls = document.getElementById('bandControls');
-        const clearBtn = document.getElementById('clearBtn');
-        const selectedCountSpan = document.getElementById('selectedCount');
+        // ============================================================
+        //  ЛОГИКА СТАТУСА
+        // ============================================================
+        function getStatusForRange(rangeKey, minGap) {
+            const data = rangeData[rangeKey];
+            const stations = data.stations;
+            const rangeSelected = selectedIds[rangeKey] || [];
 
-        const tourOverlay = document.getElementById('tourOverlay');
-        const tourSvg = document.getElementById('tourSvg');
-        const holeRect = document.getElementById('holeRect');
-        const tourHighlightRing = document.getElementById('tourHighlightRing');
-        const tourBox = document.getElementById('tourBox');
-        const tourNextBtn = document.getElementById('tourNextBtn');
+            return stations.map(s => {
+                let status = 'none';
+                let diff = null;
+                const isSelected = rangeSelected.includes(s.id);
 
-        let selectedIds = [];
-        let tourActive = false;
+                if (rangeSelected.length > 0 && !isSelected) {
+                    let minDistance = Infinity;
+                    for (const selId of rangeSelected) {
+                        const sel = stations.find(st => st.id === selId);
+                        if (!sel || s.id === selId) continue;
+                        const d = Math.abs(s.freqRaw - sel.freqRaw);
+                        if (d < minDistance) minDistance = d;
+                    }
+                    if (minDistance !== Infinity) {
+                        diff = minDistance;
+                        if (minDistance >= minGap) status = 'good';
+                        else if (minDistance >= minGap * 0.5) status = 'mid';
+                        else status = 'bad';
+                    }
+                }
+
+                let order = -1;
+                if (isSelected) order = rangeSelected.indexOf(s.id) + 1;
+
+                return { ...s, status, diff, isSelected, order, isDisabled: false };
+            });
+        }
 
         // ============================================================
         //  ТУР
@@ -661,12 +713,10 @@
         function updateHole(element) {
             const rect = element.getBoundingClientRect();
             const padding = 12;
-
             holeRect.setAttribute('x', rect.left - padding);
             holeRect.setAttribute('y', rect.top - padding);
             holeRect.setAttribute('width', rect.width + padding * 2);
             holeRect.setAttribute('height', rect.height + padding * 2);
-
             tourHighlightRing.style.top = (rect.top - padding) + 'px';
             tourHighlightRing.style.left = (rect.left - padding) + 'px';
             tourHighlightRing.style.width = (rect.width + padding * 2) + 'px';
@@ -676,7 +726,6 @@
             const boxWidth = Math.min(420, window.innerWidth * 0.9);
             const boxTop = rect.bottom + 16;
             const boxLeft = Math.max(16, (window.innerWidth - boxWidth) / 2);
-
             tourBox.style.top = boxTop + 'px';
             tourBox.style.left = boxLeft + 'px';
             tourBox.style.maxWidth = boxWidth + 'px';
@@ -685,47 +734,32 @@
         function showStep1() {
             tourActive = true;
             tourOverlay.classList.add('show');
-
-            const target = document.getElementById('bandControls');
+            const target = document.getElementById('rangeSelectors');
             updateHole(target);
-
             tourBox.classList.add('show');
             tourBox.innerHTML = `
                 <div class="icon">🎯</div>
-                <h2>Управление бэндами</h2>
-                <p>Кнопки <strong>A–Z</strong> скрывают или показывают целые группы каналов.</p>
-                <p style="font-size:12px; color:rgba(255,255,255,0.25);">
-                    🟢 Активен · 🔴 Скрыт
-                </p>
+                <h2>Выбор диапазонов</h2>
+                <p>Включайте <strong>несколько диапазонов</strong> — они показываются отдельными блоками.</p>
+                <p style="font-size:12px; color:rgba(255,255,255,0.25);">🟡 5.8 · 🟠 4.5 · 🟢 3.3 · 🔴 1.5 · 🔵 1.2</p>
                 <div class="tour-step">Шаг 1 из 2</div>
                 <button class="tour-btn" id="tourNextBtn">Понятно, да?</button>
             `;
-
             document.getElementById('tourNextBtn').addEventListener('click', showStep2);
         }
 
         function showStep2() {
             const firstCard = document.querySelector('.freq-card');
-            
-            if (!firstCard) {
-                hideTour();
-                return;
-            }
-
+            if (!firstCard) { hideTour(); return; }
             updateHole(firstCard);
-
             tourBox.innerHTML = `
                 <div class="icon">👆</div>
                 <h2>Выбор каналов</h2>
                 <p>Кликайте по <strong>каналам</strong> — они подсветятся и получат номер.</p>
-                <p>Приложение автоматически покажет совместимость:</p>
-                <p style="font-size:12px; color:rgba(255,255,255,0.3);">
-                    🟢 Отлично · 🟠 Так себе · 🔴 Конфликт
-                </p>
+                <p>В каждой сетке можно выбрать до <strong>16 каналов</strong>.</p>
                 <div class="tour-step">Шаг 2 из 2</div>
                 <button class="tour-btn" id="tourFinishBtn">Понятно, да?</button>
             `;
-
             document.getElementById('tourFinishBtn').addEventListener('click', hideTour);
         }
 
@@ -737,50 +771,42 @@
         }
 
         // ============================================================
-        //  ПОЛУЧЕНИЕ АКТИВНЫХ СТАНЦИЙ
+        //  RANGE SELECTORS
         // ============================================================
-        function getActiveStations() {
-            return ALL_STATIONS.filter(s => bandStates[s.band] !== false);
-        }
+        function renderRangeSelectors() {
+            rangeSelectors.innerHTML = '';
 
-        // ============================================================
-        //  ЛОГИКА
-        // ============================================================
-        function getStatus(stations, selectedIds, minGap) {
-            const selected = stations.filter(s => selectedIds.includes(s.id));
-            
-            return stations.map(s => {
-                let status = 'none';
-                let diff = null;
-                const isSelected = selectedIds.includes(s.id);
+            for (const key of RANGE_KEYS) {
+                const range = RANGES[key];
+                const isActive = activeRanges.includes(key);
+                const totalChannels = Object.values(range.bands).reduce((sum, freqs) => sum + freqs.length, 0);
 
-                if (selected.length > 0 && !isSelected) {
-                    let minDistance = Infinity;
-                    for (const sel of selected) {
-                        if (s.id === sel.id) continue;
-                        const d = Math.abs(s.freqRaw - sel.freqRaw);
-                        if (d < minDistance) minDistance = d;
+                const btn = document.createElement('span');
+                btn.className = `range-toggle ${isActive ? 'active' : ''} ${range.color}`;
+                btn.innerHTML = `
+                    <span class="dot-range"></span>
+                    ${range.emoji} ${range.label}
+                    <span class="count-badge">${totalChannels}</span>
+                `;
+
+                btn.addEventListener('click', function() {
+                    if (isActive) {
+                        if (activeRanges.length === 1) return;
+                        activeRanges = activeRanges.filter(r => r !== key);
+                        selectedIds[key] = [];
+                    } else {
+                        activeRanges.push(key);
+                        selectedIds[key] = [];
                     }
+                    renderRangeSelectors();
+                    render();
+                });
 
-                    if (minDistance !== Infinity) {
-                        diff = minDistance;
-                        if (minDistance >= minGap) {
-                            status = 'good';
-                        } else if (minDistance >= minGap * 0.5) {
-                            status = 'mid';
-                        } else {
-                            status = 'bad';
-                        }
-                    }
-                }
+                rangeSelectors.appendChild(btn);
+            }
 
-                let order = -1;
-                if (isSelected) {
-                    order = selectedIds.indexOf(s.id) + 1;
-                }
-
-                return { ...s, status, diff, isSelected, order };
-            });
+            const labels = activeRanges.map(k => RANGES[k].label);
+            rangeBadge.textContent = labels.join(' + ');
         }
 
         // ============================================================
@@ -789,144 +815,107 @@
         function render() {
             const minGap = parseInt(gapSelect.value, 10);
 
-            let pool = getActiveStations();
+            gridContainer.innerHTML = '';
 
-            selectedIds = selectedIds.filter(id => pool.some(s => s.id === id));
+            for (const key of RANGE_KEYS) {
+                if (!activeRanges.includes(key)) continue;
 
-            const data = getStatus(pool, selectedIds, minGap);
+                const range = RANGES[key];
+                const data = getStatusForRange(key, minGap);
 
-            selectedCountSpan.textContent = selectedIds.length;
+                const block = document.createElement('div');
+                block.className = 'range-block';
 
-            const isFull = selectedIds.length >= MAX_SELECTED;
-
-            grid.innerHTML = '';
-
-            data.forEach(s => {
-                const card = document.createElement('div');
-                
-                let cls = '';
-                if (s.isSelected) cls = 'selected';
-                else if (s.status === 'good') cls = 'good';
-                else if (s.status === 'mid') cls = 'mid';
-                else if (s.status === 'bad') cls = 'bad';
-                
-                if (isFull && !s.isSelected) cls += ' disabled';
-                
-                card.className = `freq-card ${cls}`;
-
-                card.addEventListener('click', () => {
-                    if (isFull && !s.isSelected) return;
-                    
-                    if (s.isSelected) {
-                        selectedIds = selectedIds.filter(id => id !== s.id);
-                    } else {
-                        selectedIds.push(s.id);
-                    }
-                    render();
-                });
-
-                let dot = '';
-                if (s.isSelected) dot = '<span class="status-dot selected"></span>';
-                else if (s.status === 'good') dot = '<span class="status-dot good"></span>';
-                else if (s.status === 'mid') dot = '<span class="status-dot mid"></span>';
-                else if (s.status === 'bad') dot = '<span class="status-dot bad"></span>';
-                else dot = '<span class="status-dot none"></span>';
-
-                let orderBadge = '';
-                if (s.isSelected && s.order > 0) {
-                    orderBadge = `<span class="order-badge">${s.order}</span>`;
-                }
-
-                card.innerHTML = `
-                    <div class="channel">${s.id}</div>
-                    <div class="freq">${s.freq.toFixed(3)} <small>МГц</small></div>
-                    ${dot}
-                    ${orderBadge}
+                const header = document.createElement('div');
+                header.className = 'range-header';
+                const colorMap = {
+                    '58': '#fbbf24',
+                    '45': '#fb923c',
+                    '33': '#34d399',
+                    '15': '#f472b6',
+                    '12': '#60a5fa'
+                };
+                const count = selectedIds[key] ? selectedIds[key].length : 0;
+                header.innerHTML = `
+                    <span class="range-label">
+                        <span class="dot-big" style="background:${colorMap[key]};"></span>
+                        ${range.emoji} ${range.label}
+                    </span>
+                    <span class="range-info">${data.length} каналов · выбрано ${count}</span>
                 `;
+                block.appendChild(header);
 
-                grid.appendChild(card);
-            });
-        }
+                const grid = document.createElement('div');
+                grid.className = 'range-grid';
 
-        // ============================================================
-        //  БЭНД-КОНТРОЛЛЕРЫ
-        // ============================================================
-        function renderBandControls() {
-            bandControls.innerHTML = '';
-            
-            const allVisible = BAND_ORDER.every(b => bandStates[b] !== false);
-            const allHidden = BAND_ORDER.every(b => bandStates[b] === false);
-            
-            const toggleAll = document.createElement('span');
-            toggleAll.className = 'band-toggle';
-            if (allVisible) {
-                toggleAll.classList.add('active');
-                toggleAll.innerHTML = '◉ Все';
-            } else if (allHidden) {
-                toggleAll.classList.add('hidden');
-                toggleAll.innerHTML = '◌ Все';
-            } else {
-                toggleAll.innerHTML = '◐ Все';
-            }
-            toggleAll.addEventListener('click', function() {
-                if (allVisible) {
-                    for (const b of BAND_ORDER) {
-                        bandStates[b] = false;
-                    }
-                } else {
-                    for (const b of BAND_ORDER) {
-                        bandStates[b] = true;
-                    }
-                }
-                selectedIds = [];
-                renderBandControls();
-                render();
-            });
-            bandControls.appendChild(toggleAll);
+                const isFull = selectedIds[key] && selectedIds[key].length >= MAX_PER_RANGE;
 
-            for (const band of BAND_ORDER) {
-                const isVisible = bandStates[band] !== false;
-                const count = ALL_STATIONS.filter(s => s.band === band).length;
-                
-                const btn = document.createElement('span');
-                btn.className = `band-toggle ${isVisible ? 'active' : 'hidden'}`;
-                btn.innerHTML = `
-                    <span class="toggle-dot"></span>
-                    ${band}
-                    <span class="count-badge">${count}</span>
-                `;
-                btn.addEventListener('click', function() {
-                    bandStates[band] = !isVisible;
-                    selectedIds = selectedIds.filter(id => {
-                        const s = ALL_STATIONS.find(st => st.id === id);
-                        return s && bandStates[s.band] !== false;
+                for (const s of data) {
+                    const card = document.createElement('div');
+
+                    let cls = '';
+                    if (s.isSelected) cls = 'selected';
+                    else if (s.status === 'good') cls = 'good';
+                    else if (s.status === 'mid') cls = 'mid';
+                    else if (s.status === 'bad') cls = 'bad';
+                    if (isFull && !s.isSelected) cls += ' disabled';
+
+                    card.className = `freq-card ${cls}`;
+
+                    card.addEventListener('click', function() {
+                        if (isFull && !s.isSelected) return;
+
+                        if (s.isSelected) {
+                            selectedIds[key] = selectedIds[key].filter(id => id !== s.id);
+                        } else {
+                            selectedIds[key].push(s.id);
+                        }
+                        render();
                     });
-                    renderBandControls();
-                    render();
-                });
-                bandControls.appendChild(btn);
+
+                    let dot = '';
+                    if (s.isSelected) dot = '<span class="status-dot selected"></span>';
+                    else if (s.status === 'good') dot = '<span class="status-dot good"></span>';
+                    else if (s.status === 'mid') dot = '<span class="status-dot mid"></span>';
+                    else if (s.status === 'bad') dot = '<span class="status-dot bad"></span>';
+                    else dot = '<span class="status-dot none"></span>';
+
+                    let orderBadge = '';
+                    if (s.isSelected && s.order > 0) {
+                        orderBadge = `<span class="order-badge">${s.order}</span>`;
+                    }
+
+                    card.innerHTML = `
+                        <div class="channel">${s.id}</div>
+                        <div class="freq">${s.freq.toFixed(3)} <small>МГц</small></div>
+                        ${dot}
+                        ${orderBadge}
+                    `;
+
+                    grid.appendChild(card);
+                }
+
+                block.appendChild(grid);
+                gridContainer.appendChild(block);
             }
         }
-
-        // ============================================================
-        //  ОЧИСТКА
-        // ============================================================
-        clearBtn.addEventListener('click', function() {
-            selectedIds = [];
-            render();
-        });
 
         // ============================================================
         //  СОБЫТИЯ
         // ============================================================
+        clearBtn.addEventListener('click', function() {
+            for (const key of activeRanges) {
+                selectedIds[key] = [];
+            }
+            render();
+        });
+
         gapSelect.addEventListener('change', () => {
             render();
         });
 
         document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && tourActive) {
-                hideTour();
-            }
+            if (e.key === 'Escape' && tourActive) hideTour();
         });
 
         let resizeTimeout;
@@ -934,7 +923,7 @@
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(() => {
                 if (tourActive) {
-                    const target = document.querySelector('.freq-card') || document.getElementById('bandControls');
+                    const target = document.querySelector('.freq-card') || document.getElementById('rangeSelectors');
                     if (target) updateHole(target);
                 }
             }, 200);
@@ -943,16 +932,14 @@
         // ============================================================
         //  СТАРТ
         // ============================================================
-        renderBandControls();
+        initRangeData();
+        renderRangeSelectors();
         render();
-
         setTimeout(showStep1, 500);
 
-        console.log('📻 FPV сетка DVR KEY загружена');
-        console.log(`📡 Всего каналов: ${ALL_STATIONS.length}`);
-        console.log(`💡 Можно выбрать до ${MAX_SELECTED} каналов`);
-        console.log('📋 Порядок бэндов: ' + BAND_ORDER.join(', '));
-        console.log('🔽 Скрытые бэнды: I, Z');
+        console.log('📻 FPV мультидиапазонная сетка загружена');
+        console.log(`📡 Активные диапазоны: ${activeRanges.map(k => RANGES[k].label).join(', ')}`);
+        console.log(`📊 Лимит: ${MAX_PER_RANGE} каналов на диапазон`);
 
     })();
 </script>
