@@ -1,88 +1,948 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#b9e7f5">
-<meta name="description" content="Ми переехало! Скоро здесь появится ссылка на новый адрес.">
-<title>Ми переехало!</title>
-<style>
-:root{color-scheme:light;--ink:#173f50;--red:#f15c48;--sky:#b9e7f5}*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,-apple-system,"Segoe UI",sans-serif}body{background:var(--sky);color:var(--ink)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}.scene{position:relative;isolation:isolate;width:100%;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 73% 18%,#efffff99,transparent 38%),linear-gradient(180deg,#a5ddf2 0%,#c9eff7 65%,#f3f7e9 100%)}.scene:after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.065;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23173f50' filter='url(%23n)' opacity='.65' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}.topbar{position:absolute;z-index:10;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:clamp(22px,4vw,48px);padding-top:max(24px,env(safe-area-inset-top))}.logo{font-size:32px;font-weight:900;letter-spacing:-2px;display:flex;align-items:center;gap:10px}.logo:after{content:"";width:9px;height:9px;background:var(--red);border-radius:50%;margin-top:13px}.replay{display:flex;gap:9px;align-items:center;padding:11px 16px;border:1px solid #173f5026;border-radius:99px;background:#ffffff38;color:var(--ink);font-size:13px;font-weight:650;cursor:pointer;transition:background .2s}.replay:hover{background:#ffffffa8}.replay svg{width:16px;height:16px}.replay:focus-visible,.destination:focus-visible{outline:3px solid var(--red);outline-offset:5px}.sun{position:absolute;top:12%;right:15%;width:clamp(74px,9vw,130px);aspect-ratio:1;border-radius:50%;background:#fff5c2;box-shadow:0 0 0 18px #fff8d52b,0 0 0 40px #fff8d515}.cloud{position:absolute;width:var(--w);left:var(--x);top:var(--y);color:#fff;opacity:var(--o,1);filter:drop-shadow(0 9px 0 #75bad012);animation:drift var(--d,36s) ease-in-out infinite alternate}.cloud svg{display:block;width:100%;overflow:visible}.c1{--w:24vw;--x:-5%;--y:25%;--d:32s}.c2{--w:19vw;--x:78%;--y:38%;--d:40s}.c3{--w:12vw;--x:42%;--y:15%;--o:.65;--d:45s}.c4{--w:37vw;--x:-11%;--y:75%;--d:38s}.c5{--w:36vw;--x:78%;--y:81%;--d:48s}.cloudbank{position:absolute;bottom:-2px;left:-5%;width:110%;height:17%;color:#fffef4;opacity:.88}.route{position:absolute;left:4%;top:18%;width:90%;height:48%;opacity:0;pointer-events:none}.route path{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:5 13;stroke-linecap:round}.plane{position:absolute;z-index:4;left:50%;top:43%;width:min(590px,86vw);opacity:0;transform:translate(-50%,-50%);will-change:transform,opacity;filter:drop-shadow(0 18px 18px #377b8c23)}.aircraft{width:100%;height:auto;overflow:visible;display:block}.prop{transform-origin:507px 123px;animation:propeller .085s linear infinite}.spark{position:absolute;left:72%;top:26%;width:76px;height:76px;transform:translate(-50%,-50%) scale(0);z-index:5;opacity:0;color:#fffdf0;filter:drop-shadow(0 0 12px #fff)}.spark svg{width:100%;height:100%}.spark:after{content:"";position:absolute;inset:5px;border:2px solid #fff;border-radius:50%;opacity:.6}.copy{position:absolute;z-index:6;top:46%;left:0;width:100%;padding:0 24px;text-align:center}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.25em;font-weight:750;margin:0 0 14px;opacity:.65}h1{font-size:clamp(46px,8.8vw,112px);letter-spacing:-.065em;font-weight:900;line-height:1.05;margin:0 0 26px;text-wrap:balance;text-shadow:0 3px 0 #ffffff70}.copy p.sub{font-size:clamp(16px,1.7vw,21px);line-height:1.5;margin:0 0 30px;color:#456b78}.destination{display:inline-flex;align-items:center;justify-content:center;gap:28px;min-height:70px;max-width:100%;border:2px solid var(--ink);border-radius:18px;padding:19px 27px;background:#fffef5;color:var(--ink);box-shadow:0 6px 0 var(--ink);font-size:clamp(17px,2vw,23px);font-weight:750;text-decoration:none;transition:transform .2s,box-shadow .2s}.destination svg{width:26px;height:26px;flex-shrink:0}.destination[href]:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--ink)}.destination[href]:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}.destination[aria-disabled=true]{cursor:default}.note{font-size:12px;margin:20px 0 0;letter-spacing:.02em;color:#567783}.flight-caption{position:absolute;bottom:12%;width:100%;text-align:center;font-size:13px;letter-spacing:.06em;opacity:0}.bottom{position:absolute;z-index:7;bottom:max(22px,env(safe-area-inset-bottom));width:100%;text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#66818a}.running .plane{animation:flight 6.4s cubic-bezier(.4,0,.2,1) both}.running .spark{animation:twinkle 1.05s 5.7s ease-out both}.running .copy{animation:reveal 1s 6.1s cubic-bezier(.2,.75,.25,1) both}.running .flight-caption{animation:caption 5.9s both}.running .route{animation:trail 6s both}
-@keyframes flight{0%{opacity:0;transform:translate(calc(-50% - 80vw),calc(-50% + 15vh)) rotate(-10deg) scale(.8)}8%{opacity:1}28%{opacity:1;transform:translate(calc(-50% - 6vw),calc(-50% + 1vh)) rotate(-5deg) scale(1)}40%{transform:translate(calc(-50% + 2vw),calc(-50% - 1vh)) rotate(3deg) scale(1.05)}51%{transform:translate(calc(-50% + 4vw),calc(-50% + 2vh)) rotate(9deg) scale(1.04)}62%{transform:translate(calc(-50% + 8vw),calc(-50% - 3vh)) rotate(-19deg) scale(.86)}82%{opacity:1;transform:translate(calc(-50% + 19vw),calc(-50% - 14vh)) rotate(-25deg) scale(.16)}92%{opacity:1;transform:translate(calc(-50% + 22vw),calc(-50% - 17vh)) rotate(-25deg) scale(.013)}96%{opacity:1;transform:translate(calc(-50% + 22vw),calc(-50% - 17vh)) scale(.013)}100%{opacity:0;transform:translate(calc(-50% + 22vw),calc(-50% - 17vh)) scale(0)}}
-@keyframes propeller{0%{transform:scaleY(1)}50%{transform:scaleY(.12)}100%{transform:scaleY(1)}}@keyframes twinkle{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-30deg)}28%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(0)}60%{opacity:1;transform:translate(-50%,-50%) scale(.65) rotate(15deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(40deg)}}@keyframes reveal{from{opacity:0;transform:translateY(25px);filter:blur(6px);visibility:hidden}to{opacity:1;transform:translateY(0);filter:blur(0);visibility:visible}}@keyframes caption{0%,95%,100%{opacity:0}14%,75%{opacity:.7}}@keyframes trail{0%,22%,100%{opacity:0}35%,62%{opacity:.6}}@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-5vw)}}
-@media(max-width:600px){.scene{min-height:620px}.topbar{padding:22px}.logo{font-size:28px}.sun{right:13%;top:18%}.c1{--w:47vw;--y:29%;--x:-16%}.c2{--w:35vw;--x:79%;--y:43%}.c3{--w:26vw;--x:41%;--y:12%}.c4{--w:64vw;--x:-25%;--y:81%}.c5{--w:60vw;--x:80%;--y:82%}.plane{top:39%;width:100vw}.spark{top:22%}.copy{top:45%}h1{font-size:clamp(44px,12vw,70px);margin-bottom:20px}.copy p.sub{font-size:16px;max-width:290px;margin:0 auto 26px}.destination{gap:18px;min-height:64px;padding:17px 20px;font-size:18px}.eyebrow{font-size:10px}.cloudbank{height:12%}.replay{font-size:12px;padding:10px 12px}}
-@media(max-height:580px) and (min-width:601px){.scene{min-height:450px}.copy{top:36%}h1{font-size:64px;margin-bottom:12px}.copy p.sub{margin-bottom:16px}.destination{min-height:54px;padding:12px 24px}.note{margin-top:12px}.plane{width:380px}.eyebrow{margin-bottom:9px}.topbar{padding:20px 30px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.running .plane,.running .spark,.running .route,.running .flight-caption{display:none}.running .copy{opacity:1;transform:none;filter:none}.replay{display:none}}
-[hidden]{display:none!important}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FPV Частотная сетка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-/* One continuous ascent. Smoke, the dark curtain and the text follow the rocket. */
-.scene{background:#e9e8e3}.scene:after{opacity:.035}.night{position:absolute;z-index:2;inset:0;background:#111317;pointer-events:none;transform:translateY(0);will-change:transform}.night:before{content:"";position:absolute;left:0;right:0;top:-70px;height:71px;background:linear-gradient(transparent,#111317)}
-.rocket{width:clamp(150px,22vw,230px);top:43%;filter:drop-shadow(0 0 18px #ffb45620);isolation:isolate}.aircraft{position:relative;z-index:2}.exhaust{transform-origin:150px 310px;animation:flame .32s ease-in-out infinite alternate}.smoke{position:absolute;left:50%;top:68%;width:1px;height:1px;z-index:1}.smoke i{position:absolute;display:block;left:0;top:0;width:var(--size);height:var(--size);border-radius:50%;background:radial-gradient(circle at 35% 30%,#e4e1d7 0%,#b6b8ba 45%,#959b9e00 72%);filter:blur(4px);opacity:0;animation:puff 3.3s var(--delay) linear infinite;will-change:transform,opacity}.copy{top:43%;color:#fff7e5;will-change:transform,opacity}h1{text-shadow:0 4px 0 #0003}.copy p.sub{color:#bfc1c7}.eyebrow{color:#d6d8df}.note{color:#a6aab4}.bottom{color:#969ca7}.logo{color:#f3f2ed}.replay{color:#f3f2ed;border-color:#ffffff38;background:#ffffff09}.replay:hover{background:#ffffff20}.flight-caption{display:none}.route{display:none}
-.running .plane{animation:smoothLaunch 8.5s cubic-bezier(.42,0,.25,1) both}.running .night{animation:curtain 8s .3s cubic-bezier(.42,0,.25,1) both}.running .copy{animation:haulText 7.5s 1s cubic-bezier(.42,0,.25,1) both}.running .logo,.running .replay{animation:headerColor 8s .3s both}.running .bottom{animation:footerColor 3s .3s both}
-@keyframes smoothLaunch{0%{opacity:1;transform:translate(-50%,calc(-50% + 95vh)) scale(1)}100%{opacity:1;transform:translate(-50%,calc(-50% - 100vh)) scale(.8)}}
-@keyframes curtain{from{transform:translateY(calc(100% + 75px))}to{transform:translateY(0)}}
-@keyframes haulText{0%{opacity:0;transform:translateY(100vh);visibility:visible;filter:none}12%{opacity:1}100%{opacity:1;transform:translateY(0);visibility:visible;filter:none}}
-@keyframes puff{0%{opacity:0;transform:translate(-50%,0) scale(.3)}12%{opacity:.55}65%{opacity:.25}100%{opacity:0;transform:translate(calc(-50% + var(--drift)),360px) scale(3.8)}}
-@keyframes flame{from{transform:scaleX(.96) scaleY(.94);opacity:.9}to{transform:scaleX(1.03) scaleY(1.06);opacity:1}}
-@keyframes headerColor{0%,65%{color:#173f50}100%{color:#f3f2ed}}@keyframes footerColor{from{color:#66818a}to{color:#969ca7}}
-@media(max-width:600px){.rocket{width:185px;top:39%}.copy{top:42%}}
-@media(max-height:580px) and (min-width:601px){.rocket{width:140px}.copy{top:33%}}
-@media(prefers-reduced-motion:reduce){.night{transform:none}.running .copy{visibility:visible;opacity:1;transform:none}.smoke{display:none}}
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0b1119;
+            min-height: 100vh;
+            padding: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
 
-.destination{font-size:clamp(30px,5vw,48px);font-weight:900;letter-spacing:.06em;min-height:88px;padding:20px 38px}
-@media(max-width:600px){.destination{font-size:32px;min-height:80px;padding:18px 28px}}
-</style>
+        .app {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 18px 20px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header h1 small {
+            font-size: 12px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .header .badge {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.15);
+            padding: 1px 10px;
+            border-radius: 14px;
+            font-size: 10px;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .controls label {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .controls select {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 3px 12px;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .controls select:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .controls select:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.1);
+        }
+
+        .controls select option {
+            background: #1a2a3a;
+            color: white;
+        }
+
+        .clear-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 3px 14px;
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .clear-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== КНОПКИ ДИАПАЗОНОВ ===== */
+        .range-selectors {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding: 4px 0 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            margin-bottom: 10px;
+        }
+
+        .range-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 2px 10px 2px 8px;
+            font-size: 10px;
+            font-weight: 600;
+            font-family: monospace;
+            color: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .range-toggle:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .range-toggle.active {
+            border-color: #34d399;
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.06);
+        }
+
+        .range-toggle .dot-range {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .range-toggle .count-badge {
+            font-size: 8px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.15);
+            margin-left: 2px;
+        }
+
+        .range-58 .dot-range { background: #fbbf24; }
+        .range-58.active { border-color: #fbbf24; color: #fbbf24; background: rgba(251, 191, 36, 0.06); }
+
+        .range-45 .dot-range { background: #fb923c; }
+        .range-45.active { border-color: #fb923c; color: #fb923c; background: rgba(251, 146, 60, 0.06); }
+
+        .range-33 .dot-range { background: #34d399; }
+        .range-33.active { border-color: #34d399; color: #34d399; background: rgba(52, 211, 153, 0.06); }
+
+        .range-15 .dot-range { background: #f472b6; }
+        .range-15.active { border-color: #f472b6; color: #f472b6; background: rgba(244, 114, 182, 0.06); }
+
+        .range-12 .dot-range { background: #60a5fa; }
+        .range-12.active { border-color: #60a5fa; color: #60a5fa; background: rgba(96, 165, 250, 0.06); }
+
+        /* ===== БЛОКИ ДИАПАЗОНОВ ===== */
+        .range-block {
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 10px 12px 12px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .range-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .range-block .range-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .range-block .range-header .range-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .range-block .range-header .range-label .dot-big {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .range-block .range-header .range-info {
+            font-size: 9px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+        .range-block .range-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+            gap: 4px;
+        }
+
+        .freq-card {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            padding: 6px 4px 4px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: 0.15s ease;
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+        }
+
+        .freq-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
+        }
+
+        .freq-card.good {
+            border-left: 3px solid #34d399;
+            background: rgba(52, 211, 153, 0.05);
+        }
+
+        .freq-card.mid {
+            border-left: 3px solid #fb923c;
+            background: rgba(251, 146, 60, 0.05);
+        }
+
+        .freq-card.bad {
+            border-left: 3px solid #f87171;
+            background: rgba(248, 113, 113, 0.05);
+            opacity: 0.5;
+        }
+
+        .freq-card.selected {
+            border: 2px solid #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.05);
+        }
+
+        .freq-card.selected .channel {
+            color: #fbbf24;
+        }
+
+        .freq-card.disabled {
+            opacity: 0.25;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .freq-card .freq {
+            font-size: 9px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.45);
+            font-family: monospace;
+            line-height: 1.1;
+        }
+
+        .freq-card .freq small {
+            font-size: 7px;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .freq-card .channel {
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            font-family: monospace;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+        }
+
+        .freq-card .status-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-top: 2px;
+        }
+
+        .status-dot.good { background: #34d399; }
+        .status-dot.mid { background: #fb923c; }
+        .status-dot.bad { background: #f87171; }
+        .status-dot.none { background: rgba(255, 255, 255, 0.08); }
+        .status-dot.selected { background: #fbbf24; }
+
+        .freq-card .order-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #fbbf24;
+            color: #0b1119;
+            font-size: 8px;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: monospace;
+        }
+
+        /* ===== ТУР ===== */
+        .tour-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .tour-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .tour-overlay svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .tour-overlay svg mask rect {
+            fill: white;
+        }
+
+        .tour-overlay svg mask .hole {
+            fill: black;
+        }
+
+        .tour-overlay svg .bg {
+            fill: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+        }
+
+        .tour-highlight-ring {
+            position: fixed;
+            z-index: 1001;
+            pointer-events: none;
+            border-radius: 16px;
+            box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.5), 0 0 40px rgba(251, 191, 36, 0.12);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .tour-highlight-ring.show {
+            opacity: 1;
+        }
+
+        .tour-box {
+            position: fixed;
+            z-index: 1002;
+            max-width: 420px;
+            width: 90%;
+            background: rgba(16, 24, 36, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 22px 26px 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: all 0.4s ease;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .tour-box.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .tour-box .icon {
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .tour-box h2 {
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .tour-box p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 4px;
+        }
+
+        .tour-box .tour-step {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.15);
+            margin-top: 6px;
+        }
+
+        .tour-box .tour-btn {
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 30px;
+            padding: 6px 28px;
+            color: #fbbf24;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .tour-box .tour-btn:hover {
+            background: rgba(251, 191, 36, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .app { padding: 14px 16px; }
+            .freq-card .channel { font-size: 14px; }
+            .freq-card .freq { font-size: 9px; }
+            .header h1 { font-size: 16px; }
+            .range-toggle { font-size: 9px; padding: 1px 8px 1px 6px; }
+            .tour-box { padding: 18px 20px 16px; max-width: 360px; }
+            .tour-box h2 { font-size: 16px; }
+            .tour-box p { font-size: 12px; }
+            .range-block .range-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+        }
+
+        @media (max-width: 480px) {
+            .app { padding: 10px 12px; }
+            .freq-card { padding: 4px 3px 3px; border-radius: 6px; }
+            .freq-card .channel { font-size: 12px; }
+            .freq-card .freq { font-size: 8px; }
+            .freq-card .freq small { font-size: 6px; }
+            .freq-card .status-dot { width: 5px; height: 5px; }
+            .header h1 { font-size: 14px; }
+            .controls select { font-size: 10px; padding: 2px 8px; }
+            .clear-btn { font-size: 10px; padding: 2px 10px; }
+            .freq-card .order-badge { width: 14px; height: 14px; font-size: 7px; top: -4px; right: -4px; }
+            .range-toggle { font-size: 8px; padding: 1px 6px 1px 4px; }
+            .range-toggle .dot-range { width: 5px; height: 5px; }
+            .range-selectors { gap: 3px; padding: 2px 0 4px 0; }
+            .tour-box { padding: 14px 16px 14px; max-width: 300px; }
+            .tour-box h2 { font-size: 15px; }
+            .tour-box p { font-size: 11px; }
+            .tour-box .tour-btn { font-size: 13px; padding: 5px 20px; }
+            .range-block { padding: 6px 8px 8px; }
+            .range-block .range-grid { grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 3px; }
+            .range-block .range-header { font-size: 10px; }
+        }
+    </style>
 </head>
 <body>
-<main class="scene" id="scene">
-<header class="topbar"><div class="logo" aria-label="Ми">Ми</div><button class="replay" id="replay" aria-label="Посмотреть запуск ещё раз"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ещё запуск</button></header>
-<div class="night" aria-hidden="true"></div>
-<div class="plane rocket" aria-hidden="true"><div class="smoke"><i style="--delay:0.00s;--drift:15px;--size:28px"></i><i style="--delay:-0.19s;--drift:-18px;--size:37px"></i><i style="--delay:-0.38s;--drift:21px;--size:46px"></i><i style="--delay:-0.57s;--drift:-24px;--size:55px"></i><i style="--delay:-0.76s;--drift:27px;--size:64px"></i><i style="--delay:-0.95s;--drift:-30px;--size:28px"></i><i style="--delay:-1.14s;--drift:33px;--size:37px"></i><i style="--delay:-1.33s;--drift:-36px;--size:46px"></i><i style="--delay:-1.52s;--drift:39px;--size:55px"></i><i style="--delay:-1.71s;--drift:-42px;--size:64px"></i><i style="--delay:-1.90s;--drift:45px;--size:28px"></i><i style="--delay:-2.09s;--drift:-48px;--size:37px"></i><i style="--delay:-2.28s;--drift:51px;--size:46px"></i><i style="--delay:-2.47s;--drift:-54px;--size:55px"></i><i style="--delay:-2.66s;--drift:57px;--size:64px"></i><i style="--delay:-2.85s;--drift:-60px;--size:28px"></i></div><svg class="aircraft" viewBox="0 0 300 480" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="shell" x1="0" x2="1"><stop stop-color="#c8e2e5"/><stop offset=".4" stop-color="#fffdf1"/><stop offset=".75" stop-color="#fffdf1"/><stop offset="1" stop-color="#b6d5db"/></linearGradient><linearGradient id="fire" x2="0" y2="1"><stop stop-color="#fff6a4"/><stop offset=".5" stop-color="#ffba4b"/><stop offset="1" stop-color="#f25b43" stop-opacity="0"/></linearGradient></defs>
-<g class="exhaust"><path d="M121 307Q94 367 150 460Q204 365 179 307Z" fill="url(#fire)"/><path d="M137 310Q119 351 150 401Q181 349 163 310Z" fill="#fff7cd"/><path d="M147 320Q139 346 150 366Q161 345 154 320Z" fill="white"/></g>
-<g stroke="#244555" stroke-width="4" stroke-linejoin="round">
-<path d="M111 221Q65 240 68 325L111 300 128 264Z" fill="#ef6650"/><path d="M189 221Q235 240 232 325L189 300 172 264Z" fill="#d84943"/>
-<path d="M124 292 117 316Q150 330 183 316L176 292" fill="#466476"/>
-<path d="M150 27Q87 91 104 244L118 294Q150 310 182 294L196 244Q213 91 150 27Z" fill="url(#shell)"/>
-<path d="M150 27Q120 57 108 100Q150 116 192 100Q180 57 150 27Z" fill="#f26b54"/>
-<path d="M147 42Q128 64 121 84" fill="none" stroke="#ffae86" stroke-width="6" stroke-linecap="round"/>
-<circle cx="150" cy="164" r="34" fill="#e85e4b"/><circle cx="150" cy="164" r="25" fill="#346980"/>
-<path d="M135 154q7-13 20-11" fill="none" stroke="#a5e5eb" stroke-width="6" stroke-linecap="round"/>
-<path d="M111 266Q150 279 189 266L182 294Q150 310 118 294Z" fill="#ee6850"/>
-<path d="M150 250Q139 271 150 326Q161 271 150 250Z" fill="#f58665"/>
-<path d="M119 119q-5 54 0 95" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
-</g></svg></div>
-<section class="copy" aria-labelledby="headline"><p class="eyebrow">Тот же Ми. Новая орбита.</p><h1 id="headline">Ми переехало!</h1><p class="sub">Любишь Бандэрку.<br>Люби и Эскандерку.</p><a class="destination" id="destination" aria-disabled="true"><span id="linkLabel">Ссылка скоро появится</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><p class="note" id="note">Новый адрес уже в пути</p></section>
-<p class="flight-caption" aria-hidden="true">Начинаем отсчёт…</p>
 
+<div class="app">
+    <!-- Затемнение с "дыркой" -->
+    <div class="tour-overlay" id="tourOverlay">
+        <svg id="tourSvg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <mask id="tourMask">
+                    <rect width="100%" height="100%" fill="white" />
+                    <rect class="hole" id="holeRect" x="0" y="0" width="0" height="0" rx="16" fill="black" />
+                </mask>
+            </defs>
+            <rect class="bg" width="100%" height="100%" mask="url(#tourMask)" />
+        </svg>
+    </div>
 
-</main>
+    <div class="tour-highlight-ring" id="tourHighlightRing"></div>
+
+    <div class="tour-box" id="tourBox">
+        <div class="icon">🎯</div>
+        <h2>Мультидиапазон</h2>
+        <p>Включайте <strong>несколько диапазонов</strong> — они показываются отдельными блоками.</p>
+        <p style="font-size:12px; color:rgba(255,255,255,0.25);">Выбор каналов работает во всех включённых сетках.</p>
+        <div class="tour-step">Шаг 1 из 2</div>
+        <button class="tour-btn" id="tourNextBtn">Понятно, да?</button>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>
+            📻 FPV
+            <small>мультидиапазон</small>
+            <span class="badge" id="rangeBadge">🌐 Все диапазоны</span>
+        </h1>
+        <div class="controls">
+            <label for="gapSelect">Мин. разнос:</label>
+            <select id="gapSelect">
+                <option value="20">20 МГц</option>
+                <option value="30">30 МГц</option>
+                <option value="40">40 МГц</option>
+                <option value="50" selected>50 МГц</option>
+                <option value="60">60 МГц</option>
+                <option value="80">80 МГц</option>
+                <option value="100">100 МГц</option>
+            </select>
+            <button class="clear-btn" id="clearBtn">✕ Очистить</button>
+        </div>
+    </div>
+
+    <!-- Range Selectors -->
+    <div class="range-selectors" id="rangeSelectors"></div>
+
+    <!-- Grid Container -->
+    <div id="gridContainer"></div>
+</div>
+
 <script>
-// Вставим новый адрес сюда, когда он будет готов. Например: https://example.com/
-const DESTINATION_URL = 'https://skyadalab.github.io/rfoxy/';
-const scene = document.getElementById('scene');
-const destination = document.getElementById('destination');
-if (DESTINATION_URL) {
-  try {
-    const url = new URL(DESTINATION_URL);
-    if (url.protocol === 'https:' || url.protocol === 'http:') {
-      destination.href = url.href;
-      destination.removeAttribute('aria-disabled');
-      document.getElementById('linkLabel').textContent = 'ПЕРЕЙТИ';
-      document.getElementById('note').textContent = url.hostname;
-    }
-  } catch (_) { /* Пока адрес не задан, показываем заглушку без перехода. */ }
-}
-let replayFrame;
-function play() {
-  cancelAnimationFrame(replayFrame);
-  scene.classList.remove('running');
-  replayFrame = requestAnimationFrame(() => {
-    replayFrame = requestAnimationFrame(() => scene.classList.add('running'));
-  });
-}
-document.getElementById('replay').addEventListener('click', play);
-play();
+    (function() {
+        // ============================================================
+        //  ДИАПАЗОНЫ — порядок ОТ 5.8 ДО 1.2
+        // ============================================================
+
+        const RANGE_KEYS = ['58', '45', '33', '15', '12'];
+
+        const RANGES = {
+            '58': {
+                label: '5.8 ГГц',
+                color: 'range-58',
+                emoji: '🟡',
+                bands: {
+                    'A': [5865, 5845, 5825, 5805, 5785, 5765, 5745, 5725],
+                    'B': [5733, 5752, 5771, 5790, 5809, 5828, 5847, 5866],
+                    'E': [5705, 5685, 5665, 5645, 5885, 5905, 5925, 5945],
+                    'F': [5740, 5760, 5780, 5800, 5820, 5840, 5860, 5880],
+                    'H': [5653, 5693, 5733, 5773, 5813, 5853, 5893, 5933],
+                    'I': [5333, 5373, 5413, 5453, 5493, 5533, 5573, 5613],
+                    'J': [4867, 4884, 4921, 4958, 4995, 5032, 5069, 5099],
+                    'K': [5960, 5980, 6000, 6020, 6040, 6060, 6080, 6100],
+                    'L': [5362, 5399, 5436, 5473, 5510, 5547, 5584, 5621],
+                    'R': [5658, 5695, 5732, 5769, 5806, 5843, 5880, 5917],
+                    'U': [5325, 5348, 5366, 5384, 5402, 5420, 5438, 5456],
+                    'X': [4990, 5020, 5050, 5080, 5110, 5140, 5170, 5200],
+                    'Z': [6002, 6028, 6054, 6080, 6106, 6132, 6158, 6184]
+                }
+            },
+            '45': {
+                label: '4.5 ГГц',
+                color: 'range-45',
+                emoji: '🟠',
+                bands: {
+                    'A': [4500, 4525, 4550, 4575, 4600, 4625, 4650, 4675],
+                    'B': [4510, 4535, 4560, 4585, 4610, 4635, 4660, 4685]
+                }
+            },
+            '33': {
+                label: '3.3 ГГц',
+                color: 'range-33',
+                emoji: '🟢',
+                bands: {
+                    'C': [3310, 3320, 3330, 3345, 3350, 3370, 3380, 3395, 3405, 3420, 3430, 3445, 3455, 3470, 3480, 3495]
+                }
+            },
+            '15': {
+                label: '1.5 ГГц',
+                color: 'range-15',
+                emoji: '🔴',
+                bands: {
+                    'A': [1450, 1475, 1500, 1525, 1550, 1575, 1600, 1625, 1650, 1675, 1700, 1725, 1750, 1775, 1800, 1825],
+                    'B': [1430, 1455, 1480, 1505, 1530, 1550, 1580, 1605, 1630, 1655, 1680, 1705, 1730, 1755, 1780, 1805]
+                }
+            },
+            '12': {
+                label: '1.2 ГГц',
+                color: 'range-12',
+                emoji: '🔵',
+                bands: {
+                    'D': [910, 980, 1010, 1040, 1080, 1120, 1160, 1200, 1240, 1280, 1320, 1360]
+                }
+            }
+        };
+
+        const MAX_PER_RANGE = 16;
+
+        // ============================================================
+        //  СОСТОЯНИЕ
+        // ============================================================
+        let activeRanges = ['58'];
+        let selectedIds = {};
+        let rangeData = {};
+
+        // DOM
+        const gridContainer = document.getElementById('gridContainer');
+        const gapSelect = document.getElementById('gapSelect');
+        const clearBtn = document.getElementById('clearBtn');
+        const rangeSelectors = document.getElementById('rangeSelectors');
+        const rangeBadge = document.getElementById('rangeBadge');
+
+        const tourOverlay = document.getElementById('tourOverlay');
+        const holeRect = document.getElementById('holeRect');
+        const tourHighlightRing = document.getElementById('tourHighlightRing');
+        const tourBox = document.getElementById('tourBox');
+        const tourNextBtn = document.getElementById('tourNextBtn');
+        let tourActive = false;
+
+        // ============================================================
+        //  ПОСТРОЕНИЕ ДАННЫХ ДЛЯ ДИАПАЗОНА
+        // ============================================================
+        function buildRangeData(rangeKey) {
+            const range = RANGES[rangeKey];
+            const stations = [];
+
+            for (const [band, freqs] of Object.entries(range.bands)) {
+                freqs.forEach((freq, idx) => {
+                    stations.push({
+                        id: `${band}${idx + 1}`,
+                        band: band,
+                        channel: idx + 1,
+                        freq: freq / 1000,
+                        freqRaw: freq,
+                        rangeKey: rangeKey,
+                    });
+                });
+            }
+
+            stations.sort((a, b) => a.freqRaw - b.freqRaw);
+            return { stations };
+        }
+
+        function initRangeData() {
+            rangeData = {};
+            selectedIds = {};
+            for (const key of RANGE_KEYS) {
+                rangeData[key] = buildRangeData(key);
+                selectedIds[key] = [];
+            }
+        }
+
+        // ============================================================
+        //  ЛОГИКА СТАТУСА
+        // ============================================================
+        function getStatusForRange(rangeKey, minGap) {
+            const data = rangeData[rangeKey];
+            const stations = data.stations;
+            const rangeSelected = selectedIds[rangeKey] || [];
+
+            return stations.map(s => {
+                let status = 'none';
+                let diff = null;
+                const isSelected = rangeSelected.includes(s.id);
+
+                if (rangeSelected.length > 0 && !isSelected) {
+                    let minDistance = Infinity;
+                    for (const selId of rangeSelected) {
+                        const sel = stations.find(st => st.id === selId);
+                        if (!sel || s.id === selId) continue;
+                        const d = Math.abs(s.freqRaw - sel.freqRaw);
+                        if (d < minDistance) minDistance = d;
+                    }
+                    if (minDistance !== Infinity) {
+                        diff = minDistance;
+                        if (minDistance >= minGap) status = 'good';
+                        else if (minDistance >= minGap * 0.5) status = 'mid';
+                        else status = 'bad';
+                    }
+                }
+
+                let order = -1;
+                if (isSelected) order = rangeSelected.indexOf(s.id) + 1;
+
+                return { ...s, status, diff, isSelected, order, isDisabled: false };
+            });
+        }
+
+        // ============================================================
+        //  ТУР
+        // ============================================================
+        function updateHole(element) {
+            const rect = element.getBoundingClientRect();
+            const padding = 12;
+            holeRect.setAttribute('x', rect.left - padding);
+            holeRect.setAttribute('y', rect.top - padding);
+            holeRect.setAttribute('width', rect.width + padding * 2);
+            holeRect.setAttribute('height', rect.height + padding * 2);
+            tourHighlightRing.style.top = (rect.top - padding) + 'px';
+            tourHighlightRing.style.left = (rect.left - padding) + 'px';
+            tourHighlightRing.style.width = (rect.width + padding * 2) + 'px';
+            tourHighlightRing.style.height = (rect.height + padding * 2) + 'px';
+            tourHighlightRing.classList.add('show');
+
+            const boxWidth = Math.min(420, window.innerWidth * 0.9);
+            const boxTop = rect.bottom + 16;
+            const boxLeft = Math.max(16, (window.innerWidth - boxWidth) / 2);
+            tourBox.style.top = boxTop + 'px';
+            tourBox.style.left = boxLeft + 'px';
+            tourBox.style.maxWidth = boxWidth + 'px';
+        }
+
+        function showStep1() {
+            tourActive = true;
+            tourOverlay.classList.add('show');
+            const target = document.getElementById('rangeSelectors');
+            updateHole(target);
+            tourBox.classList.add('show');
+            tourBox.innerHTML = `
+                <div class="icon">🎯</div>
+                <h2>Выбор диапазонов</h2>
+                <p>Включайте <strong>несколько диапазонов</strong> — они показываются отдельными блоками.</p>
+                <p style="font-size:12px; color:rgba(255,255,255,0.25);">🟡 5.8 · 🟠 4.5 · 🟢 3.3 · 🔴 1.5 · 🔵 1.2</p>
+                <div class="tour-step">Шаг 1 из 2</div>
+                <button class="tour-btn" id="tourNextBtn">Понятно, да?</button>
+            `;
+            document.getElementById('tourNextBtn').addEventListener('click', showStep2);
+        }
+
+        function showStep2() {
+            const firstCard = document.querySelector('.freq-card');
+            if (!firstCard) { hideTour(); return; }
+            updateHole(firstCard);
+            tourBox.innerHTML = `
+                <div class="icon">👆</div>
+                <h2>Выбор каналов</h2>
+                <p>Кликайте по <strong>каналам</strong> — они подсветятся и получат номер.</p>
+                <p>В каждой сетке можно выбрать до <strong>16 каналов</strong>.</p>
+                <div class="tour-step">Шаг 2 из 2</div>
+                <button class="tour-btn" id="tourFinishBtn">Понятно, да?</button>
+            `;
+            document.getElementById('tourFinishBtn').addEventListener('click', hideTour);
+        }
+
+        function hideTour() {
+            tourActive = false;
+            tourOverlay.classList.remove('show');
+            tourHighlightRing.classList.remove('show');
+            tourBox.classList.remove('show');
+        }
+
+        // ============================================================
+        //  RANGE SELECTORS
+        // ============================================================
+        function renderRangeSelectors() {
+            rangeSelectors.innerHTML = '';
+
+            for (const key of RANGE_KEYS) {
+                const range = RANGES[key];
+                const isActive = activeRanges.includes(key);
+                const totalChannels = Object.values(range.bands).reduce((sum, freqs) => sum + freqs.length, 0);
+
+                const btn = document.createElement('span');
+                btn.className = `range-toggle ${isActive ? 'active' : ''} ${range.color}`;
+                btn.innerHTML = `
+                    <span class="dot-range"></span>
+                    ${range.emoji} ${range.label}
+                    <span class="count-badge">${totalChannels}</span>
+                `;
+
+                btn.addEventListener('click', function() {
+                    if (isActive) {
+                        if (activeRanges.length === 1) return;
+                        activeRanges = activeRanges.filter(r => r !== key);
+                        selectedIds[key] = [];
+                    } else {
+                        activeRanges.push(key);
+                        selectedIds[key] = [];
+                    }
+                    renderRangeSelectors();
+                    render();
+                });
+
+                rangeSelectors.appendChild(btn);
+            }
+
+            const labels = activeRanges.map(k => RANGES[k].label);
+            rangeBadge.textContent = labels.join(' + ');
+        }
+
+        // ============================================================
+        //  РЕНДЕР
+        // ============================================================
+        function render() {
+            const minGap = parseInt(gapSelect.value, 10);
+
+            gridContainer.innerHTML = '';
+
+            for (const key of RANGE_KEYS) {
+                if (!activeRanges.includes(key)) continue;
+
+                const range = RANGES[key];
+                const data = getStatusForRange(key, minGap);
+
+                const block = document.createElement('div');
+                block.className = 'range-block';
+
+                const header = document.createElement('div');
+                header.className = 'range-header';
+                const colorMap = {
+                    '58': '#fbbf24',
+                    '45': '#fb923c',
+                    '33': '#34d399',
+                    '15': '#f472b6',
+                    '12': '#60a5fa'
+                };
+                const count = selectedIds[key] ? selectedIds[key].length : 0;
+                header.innerHTML = `
+                    <span class="range-label">
+                        <span class="dot-big" style="background:${colorMap[key]};"></span>
+                        ${range.emoji} ${range.label}
+                    </span>
+                    <span class="range-info">${data.length} каналов · выбрано ${count}</span>
+                `;
+                block.appendChild(header);
+
+                const grid = document.createElement('div');
+                grid.className = 'range-grid';
+
+                const isFull = selectedIds[key] && selectedIds[key].length >= MAX_PER_RANGE;
+
+                for (const s of data) {
+                    const card = document.createElement('div');
+
+                    let cls = '';
+                    if (s.isSelected) cls = 'selected';
+                    else if (s.status === 'good') cls = 'good';
+                    else if (s.status === 'mid') cls = 'mid';
+                    else if (s.status === 'bad') cls = 'bad';
+                    if (isFull && !s.isSelected) cls += ' disabled';
+
+                    card.className = `freq-card ${cls}`;
+
+                    card.addEventListener('click', function() {
+                        if (isFull && !s.isSelected) return;
+
+                        if (s.isSelected) {
+                            selectedIds[key] = selectedIds[key].filter(id => id !== s.id);
+                        } else {
+                            selectedIds[key].push(s.id);
+                        }
+                        render();
+                    });
+
+                    let dot = '';
+                    if (s.isSelected) dot = '<span class="status-dot selected"></span>';
+                    else if (s.status === 'good') dot = '<span class="status-dot good"></span>';
+                    else if (s.status === 'mid') dot = '<span class="status-dot mid"></span>';
+                    else if (s.status === 'bad') dot = '<span class="status-dot bad"></span>';
+                    else dot = '<span class="status-dot none"></span>';
+
+                    let orderBadge = '';
+                    if (s.isSelected && s.order > 0) {
+                        orderBadge = `<span class="order-badge">${s.order}</span>`;
+                    }
+
+                    card.innerHTML = `
+                        <div class="channel">${s.id}</div>
+                        <div class="freq">${s.freq.toFixed(3)} <small>МГц</small></div>
+                        ${dot}
+                        ${orderBadge}
+                    `;
+
+                    grid.appendChild(card);
+                }
+
+                block.appendChild(grid);
+                gridContainer.appendChild(block);
+            }
+        }
+
+        // ============================================================
+        //  СОБЫТИЯ
+        // ============================================================
+        clearBtn.addEventListener('click', function() {
+            for (const key of activeRanges) {
+                selectedIds[key] = [];
+            }
+            render();
+        });
+
+        gapSelect.addEventListener('change', () => {
+            render();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && tourActive) hideTour();
+        });
+
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                if (tourActive) {
+                    const target = document.querySelector('.freq-card') || document.getElementById('rangeSelectors');
+                    if (target) updateHole(target);
+                }
+            }, 200);
+        });
+
+        // ============================================================
+        //  СТАРТ
+        // ============================================================
+        initRangeData();
+        renderRangeSelectors();
+        render();
+        setTimeout(showStep1, 500);
+
+        console.log('📻 FPV мультидиапазонная сетка загружена');
+        console.log(`📡 Активные диапазоны: ${activeRanges.map(k => RANGES[k].label).join(', ')}`);
+        console.log(`📊 Лимит: ${MAX_PER_RANGE} каналов на диапазон`);
+
+    })();
 </script>
+
 </body>
 </html>
